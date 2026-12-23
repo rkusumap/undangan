@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Animasi Pintu + Bingkai</title>
+  <style>
+    /* Reset agar tidak ada margin/padding yang menggeser simetri */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      background-color: #1a1a1a;
+      /* background luar (bisa diganti cream) */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      font-family: sans-serif;
+    }
+
+    /* Container utama dengan rasio 9:16 (sama dengan 720x1280 & 1512x2688) */
+    .frame-container {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      max-width: calc(100vh * 9 / 16);
+      /* Batasi lebar agar tetap 9:16 */
+      max-height: calc(100vw * 16 / 9);
+      /* Batasi tinggi agar tetap 9:16 */
+      aspect-ratio: 9 / 16;
+      overflow: hidden;
+      background-color: #f5f0e6;
+      /* Warna cream cadangan */
+      box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Video dan Gambar memenuhi container */
+    .bg-video,
+    .overlay-jpg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      /* Pastikan penuh & tidak distorsi */
+      display: block;
+    }
+
+    .bg-video {
+      z-index: 1;
+    }
+
+    .overlay-jpg {
+      z-index: 2;
+      opacity: 0;
+      /* Sembunyikan dulu */
+      transition: opacity 0.6s ease-in-out;
+      pointer-events: none;
+      /* Tidak menghalangi klik */
+    }
+
+    /* Class aktif untuk menampilkan JPG */
+    .overlay-jpg.show {
+      opacity: 1;
+    }
+
+    /* Tombol replay (opsional) */
+    .replay-btn {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      padding: 10px 20px;
+      background: rgba(0, 0, 0, 0.6);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 30px;
+      font-size: 14px;
+      cursor: pointer;
+      opacity: 0;
+      transition: opacity 0.3s;
+      backdrop-filter: blur(5px);
+    }
+
+    .replay-btn.show {
+      opacity: 1;
+    }
+
+    .replay-btn:hover {
+      background: rgba(0, 0, 0, 0.8);
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="frame-container">
+    <!-- VIDEO PINTU -->
+    <!-- Ganti src dengan nama file video kamu -->
+    <video class="bg-video" id="doorVideo" autoplay muted playsinline preload="auto">
+      <source src="pintu.mp4" type="video/mp4" />
+      Browser kamu tidak mendukung tag video.
+    </video>
+
+    <!-- GAMBAR JPG BINGKAI -->
+    <!-- Ganti src dengan nama file gambar kamu -->
+    <img class="overlay-jpg" id="frameImage" src="bingkai2.jpeg" alt="Frame" />
+
+    <!-- Tombol Replay -->
+    <button class="replay-btn" id="replayBtn">Putar Ulang</button>
+  </div>
+
+  <script>
+    const video = document.getElementById('doorVideo');
+    const frameImage = document.getElementById('frameImage');
+    const replayBtn = document.getElementById('replayBtn');
+
+    // OPSI 1: Munculkan JPG saat video benar-benar selesai (pintu sudah terbuka penuh)
+    // Jika pintu terbuka di tengah video, ganti 'ended' dengan waktu spesifik di bawah.
+    video.addEventListener('ended', () => {
+      frameImage.classList.add('show');
+      replayBtn.classList.add('show');
+    });
+
+    // OPSI 2 (Alternatif): Jika pintu terbuka di detik tertentu (misal detik ke-2),
+    // komentari kode 'ended' di atas dan aktifkan kode ini:
+    /*
+    video.addEventListener('timeupdate', () => {
+      if (video.currentTime >= 2.0) { // ganti 2.0 sesuai detik pintu terbuka
+        frameImage.classList.add('show');
+      }
+    });
+    */
+
+    // Replay
+    replayBtn.addEventListener('click', () => {
+      frameImage.classList.remove('show');
+      replayBtn.classList.remove('show');
+      video.currentTime = 0;
+      video.play();
+    });
+
+    // Pastikan video diputar (beberapa browser butuh interaksi atau autoplay muted)
+    video.play().catch((err) => {
+      console.warn('Autoplay diblokir browser. Video harus diputar manual.', err);
+      // Jika autoplay diblokir, tampilkan tombol replay sebagai tombol play
+      replayBtn.textContent = 'Putar';
+      replayBtn.classList.add('show');
+    });
+  </script>
+
+</body>
+
+</html>
