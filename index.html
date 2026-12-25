@@ -36,7 +36,7 @@
       box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
     }
 
-    /* VIDEO */
+    /* LAYER 1: VIDEO */
     .bg-video {
       position: absolute;
       inset: 0;
@@ -55,7 +55,7 @@
       opacity: 0;
     }
 
-    /* BACKGROUND KERTAS */
+    /* LAYER 2: BACKGROUND KERTAS (DASAR) */
     .paper-bg {
       position: absolute;
       inset: 0;
@@ -74,14 +74,14 @@
       opacity: 1;
     }
 
-    /* BINGKAI BOLONG */
+    /* LAYER 4: BINGKAI BOLONG (DI ATAS KONTEN) */
     .overlay-frame {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      z-index: 3;
+      z-index: 4;
       opacity: 0;
       transition: opacity 0.6s ease-in-out;
       pointer-events: none;
@@ -93,11 +93,12 @@
       opacity: 1;
     }
 
-    /* WRAPPER NAMA */
+    /* =========================================
+       NAMA (HALAMAN 1)
+       ========================================= */
     .names-wrapper {
       position: absolute;
       inset: 0;
-      z-index: 4;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -149,7 +150,7 @@
     }
 
     /* =========================================
-       OVERLAY PEMBUKA (GLASS CARD + BUTTON)
+       OVERLAY PEMBUKA
        ========================================= */
     .intro-overlay {
       position: absolute;
@@ -210,7 +211,6 @@
       word-break: break-word;
     }
 
-    /* Tombol Floating "Tap to Open" */
     .tap-btn {
       position: relative;
       padding: 14px 42px;
@@ -263,16 +263,129 @@
     }
 
     /* =========================================
-       TOMBOL SUARA (MUTE / UNMUTE)
-       KANAN BAWAH
+       BARIS KONTROL BAWAH
        ========================================= */
-    .sound-btn {
+    .bottom-controls {
       position: absolute;
       bottom: 20px;
-      right: 18px;
+      left: 0;
+      width: 100%;
       z-index: 30;
-      width: 46px;
-      height: 46px;
+      display: flex;
+      align-items: center;
+      padding: 0 18px;
+      box-sizing: border-box;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+      pointer-events: none;
+    }
+
+    .bottom-controls.show {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .controls-spacer {
+      flex: 1;
+      display: flex;
+    }
+
+    .center-group {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .right-group {
+      flex: 1;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+    }
+
+    .scroll-down-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: rgba(107, 90, 69, 0.85);
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+      backdrop-filter: blur(6px);
+      transition: transform 0.25s ease, background 0.3s;
+      -webkit-tap-highlight-color: transparent;
+      flex-shrink: 0;
+    }
+
+    .scroll-down-btn:hover {
+      background: rgba(107, 90, 69, 1);
+      transform: scale(1.06);
+    }
+
+    .scroll-down-btn:active {
+      transform: scale(0.94);
+    }
+
+    .scroll-down-btn svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .scroll-up-icon-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: rgba(107, 90, 69, 0.85);
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+      backdrop-filter: blur(6px);
+      transition: opacity 0.4s ease, transform 0.4s ease, background 0.3s;
+      -webkit-tap-highlight-color: transparent;
+      flex-shrink: 0;
+
+      opacity: 0;
+      transform: scale(0.6);
+      pointer-events: none;
+      visibility: hidden;
+    }
+
+    .scroll-up-icon-btn.visible {
+      opacity: 1;
+      transform: scale(1);
+      pointer-events: auto;
+      visibility: visible;
+    }
+
+    .scroll-up-icon-btn:hover {
+      background: rgba(107, 90, 69, 1);
+      transform: scale(1.06);
+    }
+
+    .scroll-up-icon-btn:active {
+      transform: scale(0.94);
+    }
+
+    .scroll-up-icon-btn svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .sound-btn {
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
       display: flex;
       justify-content: center;
@@ -283,15 +396,9 @@
       -webkit-backdrop-filter: blur(8px);
       color: #fff;
       cursor: pointer;
-      opacity: 0;
-      visibility: hidden;
-      transition: opacity 0.5s ease, visibility 0.5s, transform 0.25s ease, background 0.3s;
+      transition: transform 0.25s ease, background 0.3s;
       -webkit-tap-highlight-color: transparent;
-    }
-
-    .sound-btn.show {
-      opacity: 1;
-      visibility: visible;
+      flex-shrink: 0;
     }
 
     .sound-btn:hover {
@@ -306,6 +413,92 @@
     .sound-btn svg {
       width: 22px;
       height: 22px;
+      display: block;
+    }
+
+    /* =========================================
+       LAYER 3: SNAP SCROLL PAGES (KONTEN)
+       BERADA DI ANTARA KERTAS DAN BINGKAI
+       ========================================= */
+    .pages-scroller {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      overflow-y: auto;
+      overflow-x: hidden;
+      scroll-snap-type: y mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      overscroll-behavior: contain;
+    }
+
+    .pages-scroller::-webkit-scrollbar {
+      display: none;
+    }
+
+    .page {
+      width: 100%;
+      height: 100%;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 80px 30px;
+      box-sizing: border-box;
+    }
+
+    .page-2-content {
+      width: 100%;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .title-love {
+      font-size: clamp(26px, 7vw, 40px);
+      color: #6b5a45;
+      font-weight: 700;
+      letter-spacing: 2px;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 1.2s ease-out, transform 1.2s ease-out;
+      text-shadow: 0 1px 2px rgba(255, 255, 255, 0.6);
+    }
+
+    .title-love.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .ayat-text {
+      font-size: clamp(13px, 3.6vw, 17px);
+      line-height: 1.9;
+      color: #6b5a45;
+      font-style: italic;
+      letter-spacing: 0.4px;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 1.4s ease-out 0.4s, transform 1.4s ease-out 0.4s;
+      max-width: 90%;
+      text-shadow: 0 1px 1px rgba(255, 255, 255, 0.5);
+    }
+
+    .ayat-text.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .ayat-ref {
+      font-size: clamp(11px, 3vw, 14px);
+      color: #8a775f;
+      font-style: normal;
+      margin-top: 10px;
       display: block;
     }
   </style>
@@ -323,34 +516,75 @@
       Browser kamu tidak mendukung tag video.
     </video>
 
-    <!-- GAMBAR 2: Background Kertas -->
+    <!-- LAYER 2: BACKGROUND KERTAS -->
     <img class="paper-bg" id="paperBg" src="background.jpeg" alt="Paper Background" />
 
-    <!-- GAMBAR 1: Bingkai Tengah Kosong -->
-    <img class="overlay-frame" id="frameImage" src="bingkaitengahkosong.png" alt="Frame" />
+    <!-- LAYER 3: SNAP SCROLL PAGES (KONTEN) -->
+    <div class="pages-scroller" id="pagesScroller">
+      <!-- HALAMAN 1 -->
+      <section class="page page-1">
+        <div class="names-wrapper">
+          <div class="name name-monika" id="nameMonika">Monika</div>
+          <div class="name name-dan" id="nameDan">dan</div>
+          <div class="name name-radhit" id="nameRadhit">Radhit</div>
+        </div>
+      </section>
 
-    <!-- NAMA -->
-    <div class="names-wrapper">
-      <div class="name name-monika" id="nameMonika">Monika</div>
-      <div class="name name-dan" id="nameDan">dan</div>
-      <div class="name name-radhit" id="nameRadhit">Radhit</div>
+      <!-- HALAMAN 2 -->
+      <section class="page page-2" id="page2">
+        <div class="page-2-content">
+          <h2 class="title-love" id="titleLove">We Found Love</h2>
+          <p class="ayat-text" id="ayatText">
+            "Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu
+            sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan
+            sayang."
+            <span class="ayat-ref">(QS. Ar-Rum: 21)</span>
+          </p>
+        </div>
+      </section>
     </div>
 
-    <!-- TOMBOL SUARA (KANAN BAWAH) -->
-    <button class="sound-btn" id="soundBtn" aria-label="Toggle suara">
-      <svg id="iconSoundOn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-        stroke-linecap="round" stroke-linejoin="round">
-        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
-      </svg>
-      <svg id="iconSoundOff" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-        stroke-linecap="round" stroke-linejoin="round" style="display:none;">
-        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-        <line x1="23" y1="9" x2="17" y2="15"></line>
-        <line x1="17" y1="9" x2="23" y2="15"></line>
-      </svg>
-    </button>
+    <!-- LAYER 4: BINGKAI BOLONG (DI ATAS KONTEN) -->
+    <img class="overlay-frame" id="frameImage" src="bingkaitengahkosong.png" alt="Frame" />
+
+    <!-- BARIS KONTROL BAWAH -->
+    <div class="bottom-controls" id="bottomControls">
+      <div class="controls-spacer"></div>
+
+      <div class="center-group">
+        <button class="scroll-down-btn" id="scrollDownBtn" aria-label="Scroll ke bawah">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+            stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <polyline points="19 12 12 19 5 12"></polyline>
+          </svg>
+        </button>
+        <button class="scroll-up-icon-btn" id="scrollUpBtn" aria-label="Scroll ke atas">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+            stroke-linejoin="round">
+            <line x1="12" y1="19" x2="12" y2="5"></line>
+            <polyline points="5 12 12 5 19 12"></polyline>
+          </svg>
+        </button>
+      </div>
+
+      <div class="right-group">
+        <button class="sound-btn" id="soundBtn" aria-label="Toggle suara">
+          <svg id="iconSoundOn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg id="iconSoundOff" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
 
     <!-- OVERLAY PEMBUKA -->
     <div class="intro-overlay" id="introOverlay">
@@ -379,6 +613,14 @@
     const soundBtn = document.getElementById('soundBtn');
     const iconSoundOn = document.getElementById('iconSoundOn');
     const iconSoundOff = document.getElementById('iconSoundOff');
+
+    const pagesScroller = document.getElementById('pagesScroller');
+    const bottomControls = document.getElementById('bottomControls');
+    const scrollDownBtn = document.getElementById('scrollDownBtn');
+    const scrollUpBtn = document.getElementById('scrollUpBtn');
+
+    const titleLove = document.getElementById('titleLove');
+    const ayatText = document.getElementById('ayatText');
 
     const TARGET_DURATION = 6.5;
 
@@ -425,14 +667,14 @@
       timers.push(setTimeout(() => {
         nameRadhit.classList.add('show');
       }, 2800));
+
+      timers.push(setTimeout(() => {
+        bottomControls.classList.add('show');
+      }, 4000));
     }
 
     tapBtn.addEventListener('click', () => {
       introOverlay.classList.add('hide');
-
-      setTimeout(() => {
-        soundBtn.classList.add('show');
-      }, 700);
 
       bgMusic.volume = 0.7;
       bgMusic.play().catch(err => console.warn('Gagal play musik:', err));
@@ -467,6 +709,45 @@
 
     video.addEventListener('ended', () => {
       showFrameAndNames();
+    });
+
+    // =========================================
+    // SCROLL
+    // =========================================
+    function goToPage2() {
+      pagesScroller.scrollTo({
+        top: pagesScroller.clientHeight,
+        behavior: 'smooth'
+      });
+    }
+
+    scrollDownBtn.addEventListener('click', () => {
+      goToPage2();
+    });
+
+    scrollUpBtn.addEventListener('click', () => {
+      pagesScroller.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    });
+
+    pagesScroller.addEventListener('scroll', () => {
+      const scrollTop = pagesScroller.scrollTop;
+      const pageHeight = pagesScroller.clientHeight;
+      const currentPage = Math.round(scrollTop / pageHeight);
+
+      if (currentPage >= 1) {
+        if (!titleLove.classList.contains('show')) {
+          titleLove.classList.add('show');
+          setTimeout(() => {
+            ayatText.classList.add('show');
+          }, 500);
+        }
+        scrollUpBtn.classList.add('visible');
+      } else {
+        scrollUpBtn.classList.remove('visible');
+      }
     });
   </script>
 
