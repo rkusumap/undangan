@@ -4,9 +4,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Animasi Pintu + Bingkai</title>
+  <title>Undangan Digital - Monika & Radhit</title>
   <style>
-    /* Reset agar tidak ada margin/padding yang menggeser simetri */
     * {
       margin: 0;
       padding: 0;
@@ -18,62 +17,299 @@
       width: 100%;
       height: 100%;
       background-color: #1a1a1a;
-      /* background luar (bisa diganti cream) */
       display: flex;
       justify-content: center;
       align-items: center;
       overflow: hidden;
-      font-family: sans-serif;
+      font-family: 'Georgia', 'Times New Roman', serif;
     }
 
-    /* Container utama dengan rasio 9:16 (sama dengan 720x1280 & 1512x2688) */
     .frame-container {
       position: relative;
       width: 100vw;
       height: 100vh;
       max-width: calc(100vh * 9 / 16);
-      /* Batasi lebar agar tetap 9:16 */
       max-height: calc(100vw * 16 / 9);
-      /* Batasi tinggi agar tetap 9:16 */
       aspect-ratio: 9 / 16;
       overflow: hidden;
       background-color: #f5f0e6;
-      /* Warna cream cadangan */
       box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
     }
 
-    /* Video dan Gambar memenuhi container */
-    .bg-video,
-    .overlay-jpg {
+    /* VIDEO */
+    .bg-video {
       position: absolute;
-      top: 0;
-      left: 0;
+      inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      /* Pastikan penuh & tidak distorsi */
-      display: block;
-    }
-
-    .bg-video {
       z-index: 1;
+      opacity: 1;
+      transition: opacity 0.6s ease-in-out;
+      will-change: opacity;
+      backface-visibility: hidden;
+      transform: translateZ(0);
     }
 
-    .overlay-jpg {
+    .bg-video.hide {
+      opacity: 0;
+    }
+
+    /* BACKGROUND KERTAS */
+    .paper-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
       z-index: 2;
       opacity: 0;
-      /* Sembunyikan dulu */
       transition: opacity 0.6s ease-in-out;
       pointer-events: none;
-      /* Tidak menghalangi klik */
+      will-change: opacity;
+      backface-visibility: hidden;
     }
 
-    /* Class aktif untuk menampilkan JPG */
-    .overlay-jpg.show {
+    .paper-bg.show {
       opacity: 1;
     }
 
-    /* Tombol replay (opsional) */
+    /* BINGKAI BOLONG */
+    .overlay-frame {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 3;
+      opacity: 0;
+      transition: opacity 0.6s ease-in-out;
+      pointer-events: none;
+      will-change: opacity;
+      backface-visibility: hidden;
+    }
+
+    .overlay-frame.show {
+      opacity: 1;
+    }
+
+    /* WRAPPER NAMA */
+    .names-wrapper {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      pointer-events: none;
+    }
+
+    .name {
+      font-size: clamp(28px, 7vw, 48px);
+      color: #6b5a45;
+      letter-spacing: 2px;
+      opacity: 0;
+      font-weight: 600;
+      text-shadow: 0 1px 2px rgba(255, 255, 255, 0.6);
+      will-change: opacity, transform;
+    }
+
+    .name-monika {
+      transform: translateX(-60px);
+      transition: opacity 1.2s ease-out, transform 1.2s ease-out;
+    }
+
+    .name-monika.show {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .name-dan {
+      font-size: clamp(18px, 4vw, 28px);
+      font-style: italic;
+      transform: scale(0.6);
+      transition: opacity 1.2s ease-out, transform 1.2s ease-out;
+    }
+
+    .name-dan.show {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .name-radhit {
+      transform: translateX(60px);
+      transition: opacity 1.2s ease-out, transform 1.2s ease-out;
+    }
+
+    .name-radhit.show {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* =========================================
+       OVERLAY PEMBUKA (GLASS CARD + BUTTON)
+       ========================================= */
+    .intro-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      padding-bottom: 80px;
+      background: transparent;
+      transition: opacity 0.8s ease-in-out, visibility 0.8s;
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .intro-overlay.hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .glass-card {
+      width: 82%;
+      max-width: 340px;
+      padding: 26px 24px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+      text-align: center;
+      color: #fff;
+      margin-bottom: 36px;
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .glass-card p {
+      line-height: 1.7;
+      font-size: clamp(14px, 3.8vw, 18px);
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+      letter-spacing: 0.5px;
+    }
+
+    .glass-card .kepada {
+      font-style: italic;
+      font-size: clamp(13px, 3.5vw, 16px);
+      opacity: 0.95;
+      margin-bottom: 6px;
+    }
+
+    .glass-card .nama-tamu {
+      font-size: clamp(20px, 5.5vw, 28px);
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      margin-top: 6px;
+      word-break: break-word;
+    }
+
+    /* Tombol Floating "Tap to Open" */
+    .tap-btn {
+      position: relative;
+      padding: 14px 42px;
+      font-size: clamp(14px, 4vw, 18px);
+      font-family: inherit;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      color: #fff;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1.5px solid rgba(255, 255, 255, 0.55);
+      border-radius: 50px;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
+      transition: transform 0.25s ease, background 0.3s ease, box-shadow 0.3s ease;
+      animation: floatBtn 2.4s ease-in-out infinite;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .tap-btn:hover {
+      background: rgba(255, 255, 255, 0.35);
+      transform: scale(1.05);
+    }
+
+    .tap-btn:active {
+      transform: scale(0.97);
+    }
+
+    @keyframes floatBtn {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-8px);
+      }
+    }
+
+    .intro-overlay.hide .glass-card {
+      opacity: 0;
+      transform: translateY(20px) scale(0.96);
+    }
+
+    .intro-overlay.hide .tap-btn {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    /* =========================================
+       TOMBOL SUARA (MUTE / UNMUTE)
+       PINDAH KE KANAN BAWAH
+       ========================================= */
+    .sound-btn {
+      position: absolute;
+      bottom: 20px;
+      right: 18px;
+      z-index: 30;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #fff;
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.5s ease, visibility 0.5s, transform 0.25s ease, background 0.3s;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .sound-btn.show {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .sound-btn:hover {
+      background: rgba(0, 0, 0, 0.65);
+      transform: scale(1.06);
+    }
+
+    .sound-btn:active {
+      transform: scale(0.94);
+    }
+
+    .sound-btn svg {
+      width: 22px;
+      height: 22px;
+      display: block;
+    }
+
+    /* Tombol Replay */
     .replay-btn {
       position: absolute;
       bottom: 20px;
@@ -105,16 +341,52 @@
 <body>
 
   <div class="frame-container">
+    <!-- AUDIO MP3 -->
+    <audio id="bgMusic" src="musik.mp3" loop preload="auto"></audio>
+
     <!-- VIDEO PINTU -->
-    <!-- Ganti src dengan nama file video kamu -->
-    <video class="bg-video" id="doorVideo" autoplay muted playsinline preload="auto">
+    <video class="bg-video" id="doorVideo" muted playsinline preload="auto">
       <source src="pintu.mp4" type="video/mp4" />
       Browser kamu tidak mendukung tag video.
     </video>
 
-    <!-- GAMBAR JPG BINGKAI -->
-    <!-- Ganti src dengan nama file gambar kamu -->
-    <img class="overlay-jpg" id="frameImage" src="bingkai2.jpeg" alt="Frame" />
+    <!-- GAMBAR 2: Background Kertas -->
+    <img class="paper-bg" id="paperBg" src="background.jpeg" alt="Paper Background" />
+
+    <!-- GAMBAR 1: Bingkai Tengah Kosong -->
+    <img class="overlay-frame" id="frameImage" src="bingkaitengahkosong.png" alt="Frame" />
+
+    <!-- NAMA -->
+    <div class="names-wrapper">
+      <div class="name name-monika" id="nameMonika">Monika</div>
+      <div class="name name-dan" id="nameDan">dan</div>
+      <div class="name name-radhit" id="nameRadhit">Radhit</div>
+    </div>
+
+    <!-- TOMBOL SUARA (KANAN BAWAH) -->
+    <button class="sound-btn" id="soundBtn" aria-label="Toggle suara">
+      <svg id="iconSoundOn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+      </svg>
+      <svg id="iconSoundOff" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <line x1="23" y1="9" x2="17" y2="15"></line>
+        <line x1="17" y1="9" x2="23" y2="15"></line>
+      </svg>
+    </button>
+
+    <!-- OVERLAY PEMBUKA -->
+    <div class="intro-overlay" id="introOverlay">
+      <div class="glass-card">
+        <p class="kepada">Kepada Yth.<br>Bapak/Ibu/Saudara/i</p>
+        <p class="nama-tamu" id="namaTamu">Tamu Undangan</p>
+      </div>
+      <button class="tap-btn" id="tapBtn">Tap to Open</button>
+    </div>
 
     <!-- Tombol Replay -->
     <button class="replay-btn" id="replayBtn">Putar Ulang</button>
@@ -123,39 +395,133 @@
   <script>
     const video = document.getElementById('doorVideo');
     const frameImage = document.getElementById('frameImage');
+    const paperBg = document.getElementById('paperBg');
     const replayBtn = document.getElementById('replayBtn');
 
-    // OPSI 1: Munculkan JPG saat video benar-benar selesai (pintu sudah terbuka penuh)
-    // Jika pintu terbuka di tengah video, ganti 'ended' dengan waktu spesifik di bawah.
-    video.addEventListener('ended', () => {
+    const nameMonika = document.getElementById('nameMonika');
+    const nameDan = document.getElementById('nameDan');
+    const nameRadhit = document.getElementById('nameRadhit');
+
+    const introOverlay = document.getElementById('introOverlay');
+    const tapBtn = document.getElementById('tapBtn');
+    const namaTamuEl = document.getElementById('namaTamu');
+
+    const bgMusic = document.getElementById('bgMusic');
+    const soundBtn = document.getElementById('soundBtn');
+    const iconSoundOn = document.getElementById('iconSoundOn');
+    const iconSoundOff = document.getElementById('iconSoundOff');
+
+    const TARGET_DURATION = 6.5;
+
+    let timers = [];
+    let hasShown = false;
+    let isMuted = false;
+
+    function getNamaTamu() {
+      const params = new URLSearchParams(window.location.search);
+      const nama = params.get('nama');
+      if (nama && nama.trim() !== '') {
+        return decodeURIComponent(nama).trim();
+      }
+      return 'Tamu Undangan';
+    }
+    namaTamuEl.textContent = getNamaTamu();
+
+    function clearAllTimers() {
+      timers.forEach(t => clearTimeout(t));
+      timers = [];
+    }
+
+    function showFrameAndNames() {
+      if (hasShown) return;
+      hasShown = true;
+
+      video.pause();
+
+      paperBg.classList.add('show');
       frameImage.classList.add('show');
-      replayBtn.classList.add('show');
+
+      timers.push(setTimeout(() => {
+        video.classList.add('hide');
+      }, 650));
+
+      timers.push(setTimeout(() => {
+        nameMonika.classList.add('show');
+      }, 800));
+
+      timers.push(setTimeout(() => {
+        nameDan.classList.add('show');
+      }, 1800));
+
+      timers.push(setTimeout(() => {
+        nameRadhit.classList.add('show');
+      }, 2800));
+
+      timers.push(setTimeout(() => {
+        replayBtn.classList.add('show');
+      }, 3800));
+    }
+
+    tapBtn.addEventListener('click', () => {
+      introOverlay.classList.add('hide');
+
+      setTimeout(() => {
+        soundBtn.classList.add('show');
+      }, 700);
+
+      bgMusic.volume = 0.7;
+      bgMusic.play().catch(err => console.warn('Gagal play musik:', err));
+
+      setTimeout(() => {
+        video.play().catch(err => console.warn('Gagal play:', err));
+      }, 800);
     });
 
-    // OPSI 2 (Alternatif): Jika pintu terbuka di detik tertentu (misal detik ke-2),
-    // komentari kode 'ended' di atas dan aktifkan kode ini:
-    /*
-    video.addEventListener('timeupdate', () => {
-      if (video.currentTime >= 2.0) { // ganti 2.0 sesuai detik pintu terbuka
-        frameImage.classList.add('show');
+    soundBtn.addEventListener('click', () => {
+      isMuted = !isMuted;
+
+      if (isMuted) {
+        bgMusic.muted = true;
+        iconSoundOn.style.display = 'none';
+        iconSoundOff.style.display = 'block';
+      } else {
+        bgMusic.muted = false;
+        iconSoundOn.style.display = 'block';
+        iconSoundOff.style.display = 'none';
+        if (bgMusic.paused) {
+          bgMusic.play().catch(() => { });
+        }
       }
     });
-    */
 
-    // Replay
-    replayBtn.addEventListener('click', () => {
-      frameImage.classList.remove('show');
-      replayBtn.classList.remove('show');
-      video.currentTime = 0;
-      video.play();
+    video.addEventListener('timeupdate', () => {
+      if (video.currentTime >= TARGET_DURATION) {
+        showFrameAndNames();
+      }
     });
 
-    // Pastikan video diputar (beberapa browser butuh interaksi atau autoplay muted)
-    video.play().catch((err) => {
-      console.warn('Autoplay diblokir browser. Video harus diputar manual.', err);
-      // Jika autoplay diblokir, tampilkan tombol replay sebagai tombol play
-      replayBtn.textContent = 'Putar';
-      replayBtn.classList.add('show');
+    video.addEventListener('ended', () => {
+      showFrameAndNames();
+    });
+
+    replayBtn.addEventListener('click', () => {
+      clearAllTimers();
+      hasShown = false;
+
+      video.classList.remove('hide');
+      frameImage.classList.remove('show');
+      paperBg.classList.remove('show');
+      nameMonika.classList.remove('show');
+      nameDan.classList.remove('show');
+      nameRadhit.classList.remove('show');
+      replayBtn.classList.remove('show');
+
+      video.currentTime = 0;
+      video.play().catch(err => console.warn('Gagal play:', err));
+
+      if (bgMusic.paused) {
+        bgMusic.play().catch(() => { });
+      }
     });
   </script>
 
