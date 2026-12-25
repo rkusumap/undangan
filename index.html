@@ -264,7 +264,7 @@
 
     /* =========================================
        TOMBOL SUARA (MUTE / UNMUTE)
-       PINDAH KE KANAN BAWAH
+       KANAN BAWAH
        ========================================= */
     .sound-btn {
       position: absolute;
@@ -307,33 +307,6 @@
       width: 22px;
       height: 22px;
       display: block;
-    }
-
-    /* Tombol Replay */
-    .replay-btn {
-      position: absolute;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 10;
-      padding: 10px 20px;
-      background: rgba(0, 0, 0, 0.6);
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      border-radius: 30px;
-      font-size: 14px;
-      cursor: pointer;
-      opacity: 0;
-      transition: opacity 0.3s;
-      backdrop-filter: blur(5px);
-    }
-
-    .replay-btn.show {
-      opacity: 1;
-    }
-
-    .replay-btn:hover {
-      background: rgba(0, 0, 0, 0.8);
     }
   </style>
 </head>
@@ -387,16 +360,12 @@
       </div>
       <button class="tap-btn" id="tapBtn">Tap to Open</button>
     </div>
-
-    <!-- Tombol Replay -->
-    <button class="replay-btn" id="replayBtn">Putar Ulang</button>
   </div>
 
   <script>
     const video = document.getElementById('doorVideo');
     const frameImage = document.getElementById('frameImage');
     const paperBg = document.getElementById('paperBg');
-    const replayBtn = document.getElementById('replayBtn');
 
     const nameMonika = document.getElementById('nameMonika');
     const nameDan = document.getElementById('nameDan');
@@ -456,10 +425,6 @@
       timers.push(setTimeout(() => {
         nameRadhit.classList.add('show');
       }, 2800));
-
-      timers.push(setTimeout(() => {
-        replayBtn.classList.add('show');
-      }, 3800));
     }
 
     tapBtn.addEventListener('click', () => {
@@ -502,26 +467,6 @@
 
     video.addEventListener('ended', () => {
       showFrameAndNames();
-    });
-
-    replayBtn.addEventListener('click', () => {
-      clearAllTimers();
-      hasShown = false;
-
-      video.classList.remove('hide');
-      frameImage.classList.remove('show');
-      paperBg.classList.remove('show');
-      nameMonika.classList.remove('show');
-      nameDan.classList.remove('show');
-      nameRadhit.classList.remove('show');
-      replayBtn.classList.remove('show');
-
-      video.currentTime = 0;
-      video.play().catch(err => console.warn('Gagal play:', err));
-
-      if (bgMusic.paused) {
-        bgMusic.play().catch(() => { });
-      }
     });
   </script>
 
