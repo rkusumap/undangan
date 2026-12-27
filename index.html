@@ -55,7 +55,7 @@
       opacity: 0;
     }
 
-    /* LAYER 2: BACKGROUND KERTAS (DASAR) */
+    /* LAYER 2: BACKGROUND KERTAS */
     .paper-bg {
       position: absolute;
       inset: 0;
@@ -74,7 +74,7 @@
       opacity: 1;
     }
 
-    /* LAYER 4: BINGKAI BOLONG (DI ATAS KONTEN) */
+    /* LAYER 4: BINGKAI BOLONG */
     .overlay-frame {
       position: absolute;
       inset: 0;
@@ -417,8 +417,7 @@
     }
 
     /* =========================================
-       LAYER 3: SNAP SCROLL PAGES (KONTEN)
-       BERADA DI ANTARA KERTAS DAN BINGKAI
+       LAYER 3: SNAP SCROLL PAGES
        ========================================= */
     .pages-scroller {
       position: absolute;
@@ -451,6 +450,9 @@
       box-sizing: border-box;
     }
 
+    /* =========================================
+       HALAMAN 2: WE FOUND LOVE + AYAT
+       ========================================= */
     .page-2-content {
       width: 100%;
       text-align: center;
@@ -501,6 +503,120 @@
       margin-top: 10px;
       display: block;
     }
+
+    /* =========================================
+       HALAMAN 3: WE ARE GETTING MARRIED
+       DIPERKECIL AGAR TIDAK TERTUTUP BINGKAI
+       ========================================= */
+    .page-3 {
+      padding: 70px 24px;
+    }
+
+    .page-3-content {
+      width: 100%;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .title-married {
+      font-size: clamp(20px, 5vw, 28px);
+      color: #6b5a45;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      line-height: 1.25;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 1.2s ease-out, transform 1.2s ease-out;
+      text-shadow: 0 1px 2px rgba(255, 255, 255, 0.6);
+    }
+
+    .title-married.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .assalamualaikum {
+      font-size: clamp(10px, 2.7vw, 12.5px);
+      line-height: 1.75;
+      color: #6b5a45;
+      letter-spacing: 0.2px;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 1.4s ease-out 0.4s, transform 1.4s ease-out 0.4s;
+      max-width: 94%;
+      text-shadow: 0 1px 1px rgba(255, 255, 255, 0.5);
+    }
+
+    .assalamualaikum.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .assalamualaikum .salam {
+      font-weight: 700;
+      font-style: italic;
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .couple-grid {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      width: 100%;
+      gap: 10px;
+      margin-top: 0px;
+    }
+
+    .couple-col {
+      flex: 1;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 1.2s ease-out, transform 1.2s ease-out;
+      min-width: 0;
+    }
+
+    .couple-col.left.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .couple-col.right {
+      transition: opacity 1.2s ease-out 0.3s, transform 1.2s ease-out 0.3s;
+    }
+
+    .couple-col.right.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .couple-name {
+      font-size: clamp(16px, 4vw, 22px);
+      color: #6b5a45;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+      text-shadow: 0 1px 2px rgba(255, 255, 255, 0.6);
+      word-break: break-word;
+    }
+
+    .couple-parents {
+      font-size: clamp(8px, 2.3vw, 11px);
+      color: #7d6b54;
+      line-height: 1.55;
+      letter-spacing: 0.2px;
+      text-shadow: 0 1px 1px rgba(255, 255, 255, 0.5);
+      word-break: break-word;
+    }
+
+    .couple-parents strong {
+      font-weight: 700;
+      color: #6b5a45;
+    }
   </style>
 </head>
 
@@ -521,7 +637,7 @@
 
     <!-- LAYER 3: SNAP SCROLL PAGES (KONTEN) -->
     <div class="pages-scroller" id="pagesScroller">
-      <!-- HALAMAN 1 -->
+      <!-- HALAMAN 1: NAMA -->
       <section class="page page-1">
         <div class="names-wrapper">
           <div class="name name-monika" id="nameMonika">Monika</div>
@@ -530,7 +646,7 @@
         </div>
       </section>
 
-      <!-- HALAMAN 2 -->
+      <!-- HALAMAN 2: WE FOUND LOVE + AYAT -->
       <section class="page page-2" id="page2">
         <div class="page-2-content">
           <h2 class="title-love" id="titleLove">We Found Love</h2>
@@ -542,9 +658,43 @@
           </p>
         </div>
       </section>
+
+      <!-- HALAMAN 3: WE ARE GETTING MARRIED -->
+      <section class="page page-3" id="page3">
+        <div class="page-3-content">
+          <h2 class="title-married" id="titleMarried">
+            We Are<br>Getting Married!
+          </h2>
+
+          <p class="assalamualaikum" id="assalamualaikum">
+            <span class="salam">Assalamualaikum Wr. Wb.</span>
+            Dengan penuh rasa syukur, kami mengundang Anda untuk hadir di hari bahagia kami:
+          </p>
+
+          <div class="couple-grid">
+            <div class="couple-col left" id="coupleLeft">
+              <div class="couple-name">Monika</div>
+              <div class="couple-parents">
+                Monika Rachma<br>
+                Putri dari<br>
+                <strong>Arwadi</strong> dan <strong>Sugiyarti</strong>
+              </div>
+            </div>
+
+            <div class="couple-col right" id="coupleRight">
+              <div class="couple-name">Radhit</div>
+              <div class="couple-parents">
+                Radhitya Kusuma Perkasa<br>
+                Putra dari<br>
+                <strong>Kartono</strong> dan <strong>Islamiatun</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
 
-    <!-- LAYER 4: BINGKAI BOLONG (DI ATAS KONTEN) -->
+    <!-- LAYER 4: BINGKAI BOLONG -->
     <img class="overlay-frame" id="frameImage" src="bingkaitengahkosong.png" alt="Frame" />
 
     <!-- BARIS KONTROL BAWAH -->
@@ -619,8 +769,15 @@
     const scrollDownBtn = document.getElementById('scrollDownBtn');
     const scrollUpBtn = document.getElementById('scrollUpBtn');
 
+    // Halaman 2
     const titleLove = document.getElementById('titleLove');
     const ayatText = document.getElementById('ayatText');
+
+    // Halaman 3
+    const titleMarried = document.getElementById('titleMarried');
+    const assalamualaikum = document.getElementById('assalamualaikum');
+    const coupleLeft = document.getElementById('coupleLeft');
+    const coupleRight = document.getElementById('coupleRight');
 
     const TARGET_DURATION = 6.5;
 
@@ -712,24 +869,32 @@
     });
 
     // =========================================
-    // SCROLL
+    // SCROLL NAVIGATION (3 HALAMAN)
     // =========================================
-    function goToPage2() {
+    function scrollToPage(index) {
       pagesScroller.scrollTo({
-        top: pagesScroller.clientHeight,
+        top: pagesScroller.clientHeight * index,
         behavior: 'smooth'
       });
     }
 
     scrollDownBtn.addEventListener('click', () => {
-      goToPage2();
+      const pageHeight = pagesScroller.clientHeight;
+      const currentIndex = Math.round(pagesScroller.scrollTop / pageHeight);
+      const maxIndex = Math.round((pagesScroller.scrollHeight - pageHeight) / pageHeight);
+
+      if (currentIndex < maxIndex) {
+        scrollToPage(currentIndex + 1);
+      }
     });
 
     scrollUpBtn.addEventListener('click', () => {
-      pagesScroller.scrollTo({
-        top: 0,
-        behavior: 'smooth'
-      });
+      const pageHeight = pagesScroller.clientHeight;
+      const currentIndex = Math.round(pagesScroller.scrollTop / pageHeight);
+
+      if (currentIndex > 0) {
+        scrollToPage(currentIndex - 1);
+      }
     });
 
     pagesScroller.addEventListener('scroll', () => {
@@ -747,6 +912,24 @@
         scrollUpBtn.classList.add('visible');
       } else {
         scrollUpBtn.classList.remove('visible');
+      }
+
+      if (currentPage >= 2) {
+        if (!titleMarried.classList.contains('show')) {
+          titleMarried.classList.add('show');
+
+          setTimeout(() => {
+            assalamualaikum.classList.add('show');
+          }, 500);
+
+          setTimeout(() => {
+            coupleLeft.classList.add('show');
+          }, 1100);
+
+          setTimeout(() => {
+            coupleRight.classList.add('show');
+          }, 1500);
+        }
       }
     });
   </script>
