@@ -307,6 +307,53 @@
       align-items: center;
     }
 
+    /* Animasi sekali tekan: membesar sekali lalu kembali normal */
+    @keyframes btnPop {
+      0% {
+        transform: scale(1);
+      }
+
+      45% {
+        transform: scale(1.18);
+      }
+
+      100% {
+        transform: scale(1);
+      }
+    }
+
+    /* =========================================
+       TOMBOL KONTROL: TANPA HOVER SCALE,
+       ANIMASI SEKALI SAAT DIKLIK
+       ========================================= */
+    .scroll-down-btn,
+    .scroll-up-icon-btn,
+    .sound-btn {
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      outline: none;
+    }
+
+    .scroll-down-btn:active,
+    .scroll-up-icon-btn:active,
+    .sound-btn:active {
+      animation: btnPop 0.25s ease;
+    }
+
+    /* Hover hanya untuk perangkat dengan pointer presisi (desktop) */
+    @media (hover: hover) and (pointer: fine) {
+
+      .scroll-down-btn:hover,
+      .scroll-up-icon-btn.visible:hover,
+      .sound-btn:hover {
+        background: rgba(107, 90, 69, 1);
+      }
+
+      .sound-btn:hover {
+        background: rgba(0, 0, 0, 0.65);
+      }
+    }
+
     .scroll-down-btn {
       width: 44px;
       height: 44px;
@@ -320,18 +367,8 @@
       cursor: pointer;
       box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
       backdrop-filter: blur(6px);
-      transition: transform 0.25s ease, background 0.3s;
-      -webkit-tap-highlight-color: transparent;
+      transition: background 0.3s ease;
       flex-shrink: 0;
-    }
-
-    .scroll-down-btn:hover {
-      background: rgba(107, 90, 69, 1);
-      transform: scale(1.06);
-    }
-
-    .scroll-down-btn:active {
-      transform: scale(0.94);
     }
 
     .scroll-down-btn svg {
@@ -339,6 +376,7 @@
       height: 20px;
     }
 
+    /* TOMBOL PANAH ATAS */
     .scroll-up-icon-btn {
       width: 44px;
       height: 44px;
@@ -352,30 +390,31 @@
       cursor: pointer;
       box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
       backdrop-filter: blur(6px);
-      transition: opacity 0.4s ease, transform 0.4s ease, background 0.3s;
-      -webkit-tap-highlight-color: transparent;
       flex-shrink: 0;
 
       opacity: 0;
       transform: scale(0.6);
-      pointer-events: none;
       visibility: hidden;
+      pointer-events: none;
+
+      transition:
+        opacity 0.45s ease,
+        transform 0.45s ease,
+        visibility 0s linear 0.45s,
+        background 0.3s ease;
     }
 
     .scroll-up-icon-btn.visible {
       opacity: 1;
       transform: scale(1);
-      pointer-events: auto;
       visibility: visible;
-    }
+      pointer-events: auto;
 
-    .scroll-up-icon-btn:hover {
-      background: rgba(107, 90, 69, 1);
-      transform: scale(1.06);
-    }
-
-    .scroll-up-icon-btn:active {
-      transform: scale(0.94);
+      transition:
+        opacity 0.45s ease,
+        transform 0.45s ease,
+        visibility 0s linear 0s,
+        background 0.3s ease;
     }
 
     .scroll-up-icon-btn svg {
@@ -396,18 +435,8 @@
       -webkit-backdrop-filter: blur(8px);
       color: #fff;
       cursor: pointer;
-      transition: transform 0.25s ease, background 0.3s;
-      -webkit-tap-highlight-color: transparent;
+      transition: background 0.3s ease;
       flex-shrink: 0;
-    }
-
-    .sound-btn:hover {
-      background: rgba(0, 0, 0, 0.65);
-      transform: scale(1.06);
-    }
-
-    .sound-btn:active {
-      transform: scale(0.94);
     }
 
     .sound-btn svg {
@@ -506,7 +535,6 @@
 
     /* =========================================
        HALAMAN 3: WE ARE GETTING MARRIED
-       PROPORSI DIPERBESAR SEDIKIT AGAR NYAMAN DIBACA
        ========================================= */
     .page-3 {
       padding: 76px 38px;
@@ -779,11 +807,17 @@
     const coupleLeft = document.getElementById('coupleLeft');
     const coupleRight = document.getElementById('coupleRight');
 
+    // Kecepatan video
+    const PLAYBACK_RATE = 1.5;
+
+    // Batas waktu video (berdasarkan currentTime asli video)
     const TARGET_DURATION = 6.5;
 
     let timers = [];
     let hasShown = false;
     let isMuted = false;
+
+    video.playbackRate = PLAYBACK_RATE;
 
     function getNamaTamu() {
       const params = new URLSearchParams(window.location.search);
@@ -837,6 +871,7 @@
       bgMusic.play().catch(err => console.warn('Gagal play musik:', err));
 
       setTimeout(() => {
+        video.playbackRate = PLAYBACK_RATE;
         video.play().catch(err => console.warn('Gagal play:', err));
       }, 800);
     });
