@@ -819,6 +819,118 @@
         background: #8a775f;
       }
     }
+
+    /* =========================================
+       HALAMAN 5: HITUNG MUNDUR
+       ========================================= */
+    .page-5 {
+      padding: 76px 34px;
+    }
+
+    .page-5-content {
+      width: 100%;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .title-countdown {
+      font-size: clamp(24px, 5.6vw, 30px);
+      color: #6b5a45;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      line-height: 1.25;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 1.2s ease-out, transform 1.2s ease-out;
+      text-shadow: 0 1px 2px rgba(255, 255, 255, 0.6);
+    }
+
+    .title-countdown.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .countdown-days-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 1.2s ease-out 0.5s, transform 1.2s ease-out 0.5s;
+    }
+
+    .countdown-days-box.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .countdown-days-number {
+      font-size: clamp(48px, 14vw, 72px);
+      color: #6b5a45;
+      font-weight: 700;
+      letter-spacing: 2px;
+      line-height: 1;
+      text-shadow: 0 2px 4px rgba(255, 255, 255, 0.6);
+    }
+
+    .countdown-days-label {
+      font-size: clamp(14px, 4vw, 18px);
+      color: #7d6b54;
+      letter-spacing: 1px;
+      text-shadow: 0 1px 1px rgba(255, 255, 255, 0.5);
+    }
+
+    .countdown-time-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 1.2s ease-out 0.9s, transform 1.2s ease-out 0.9s;
+      width: 100%;
+    }
+
+    .countdown-time-box.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Grid 5 kolom: angka - titik dua - angka - titik dua - angka */
+    .countdown-time-value {
+      font-size: clamp(22px, 6.5vw, 34px);
+      color: #6b5a45;
+      font-weight: 700;
+      letter-spacing: 2px;
+      line-height: 1.2;
+      text-shadow: 0 1px 2px rgba(255, 255, 255, 0.6);
+      display: grid;
+      grid-template-columns: 1fr auto 1fr auto 1fr;
+      align-items: center;
+      column-gap: 8px;
+      width: 100%;
+      max-width: 240px;
+      margin: 0 auto;
+    }
+
+    /* Grid 3 kolom: label sejajar dengan angka di atasnya */
+    .countdown-time-labels {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      justify-items: center;
+      font-size: clamp(10px, 3vw, 13px);
+      color: #7d6b54;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      text-shadow: 0 1px 1px rgba(255, 255, 255, 0.5);
+      width: 100%;
+      max-width: 240px;
+      margin: 0 auto;
+    }
   </style>
 </head>
 
@@ -927,8 +1039,7 @@
             </div>
           </div>
 
-          <a class="maps-btn" id="mapsBtn"
-            href="https://www.google.com/maps/search/?api=1&query=-6.927230,110.536475"
+          <a class="maps-btn" id="mapsBtn" href="https://www.google.com/maps/search/?api=1&query=-6.927230,110.536475"
             target="_blank" rel="noopener noreferrer" aria-label="Buka di Google Maps">
             <svg aria-hidden="true" class="e-font-icon-svg e-fas-map-marked-alt" viewBox="0 0 576 512"
               xmlns="http://www.w3.org/2000/svg">
@@ -938,6 +1049,33 @@
             </svg>
             Google Maps
           </a>
+        </div>
+      </section>
+
+      <!-- HALAMAN 5: HITUNG MUNDUR -->
+      <section class="page page-5" id="page5">
+        <div class="page-5-content">
+          <h2 class="title-countdown" id="titleCountdown">Menuju Hari Bahagia</h2>
+
+          <div class="countdown-days-box" id="countdownDaysBox">
+            <div class="countdown-days-number" id="countdownDays">100</div>
+            <div class="countdown-days-label">HARI</div>
+          </div>
+
+          <div class="countdown-time-box" id="countdownTimeBox">
+            <div class="countdown-time-value" id="countdownTime">
+              <span id="cdHours">00</span>
+              <span>:</span>
+              <span id="cdMinutes">00</span>
+              <span>:</span>
+              <span id="cdSeconds">00</span>
+            </div>
+            <div class="countdown-time-labels">
+              <span>JAM</span>
+              <span>MENIT</span>
+              <span>DETIK</span>
+            </div>
+          </div>
         </div>
       </section>
     </div>
@@ -1036,6 +1174,15 @@
     const resepsiLocation = document.getElementById('resepsiLocation');
     const mapsBtn = document.getElementById('mapsBtn');
 
+    // Halaman 5: Countdown
+    const titleCountdown = document.getElementById('titleCountdown');
+    const countdownDaysBox = document.getElementById('countdownDaysBox');
+    const countdownDays = document.getElementById('countdownDays');
+    const countdownTimeBox = document.getElementById('countdownTimeBox');
+    const cdHours = document.getElementById('cdHours');
+    const cdMinutes = document.getElementById('cdMinutes');
+    const cdSeconds = document.getElementById('cdSeconds');
+
     // Kecepatan video
     const PLAYBACK_RATE = 1.5;
 
@@ -1133,7 +1280,7 @@
     });
 
     // =========================================
-    // SCROLL NAVIGATION (4 HALAMAN)
+    // SCROLL NAVIGATION (5 HALAMAN)
     // =========================================
     function scrollToPage(index) {
       pagesScroller.scrollTo({
@@ -1225,7 +1372,50 @@
           }, 2100);
         }
       }
+
+      if (currentPage >= 4) {
+        if (!titleCountdown.classList.contains('show')) {
+          titleCountdown.classList.add('show');
+
+          setTimeout(() => {
+            countdownDaysBox.classList.add('show');
+          }, 500);
+
+          setTimeout(() => {
+            countdownTimeBox.classList.add('show');
+          }, 900);
+        }
+      }
     });
+
+    // =========================================
+    // COUNTDOWN TIMER
+    // =========================================
+    // Target: 16 Oktober 2027, 08:00 WIB (UTC+7)
+    const TARGET_DATE = new Date('2027-10-16T08:00:00+07:00').getTime();
+
+    function updateCountdown() {
+      const now = Date.now();
+      let diff = TARGET_DATE - now;
+
+      if (diff < 0) diff = 0;
+
+      const totalSeconds = Math.floor(diff / 1000);
+      const days = Math.floor(totalSeconds / 86400);
+      const hours = Math.floor((totalSeconds % 86400) / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+
+      countdownDays.textContent = days;
+
+      const pad = n => String(n).padStart(2, '0');
+      cdHours.textContent = pad(hours);
+      cdMinutes.textContent = pad(minutes);
+      cdSeconds.textContent = pad(seconds);
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
   </script>
 
 </body>
