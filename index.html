@@ -931,6 +931,252 @@
       max-width: 240px;
       margin: 0 auto;
     }
+
+    /* =========================================
+       HALAMAN 6: WEDDING GIFT
+       ========================================= */
+    .page-6 {
+      padding: 70px 30px;
+    }
+
+    .page-6-content {
+      width: 100%;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .title-gift {
+      font-size: clamp(24px, 5.6vw, 30px);
+      color: #6b5a45;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      line-height: 1.25;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 1.2s ease-out, transform 1.2s ease-out;
+      text-shadow: 0 1px 2px rgba(255, 255, 255, 0.6);
+    }
+
+    .title-gift.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .gift-desc {
+      font-size: clamp(11px, 3.3vw, 13.5px);
+      line-height: 1.8;
+      color: #6b5a45;
+      letter-spacing: 0.25px;
+      max-width: 94%;
+      text-shadow: 0 1px 1px rgba(255, 255, 255, 0.5);
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 1.4s ease-out 0.4s, transform 1.4s ease-out 0.4s;
+    }
+
+    .gift-desc.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .gift-desc.hidden {
+      display: none;
+    }
+
+    /* Tombol Lihat Rekening */
+    .gift-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px 26px;
+      border-radius: 50px;
+      background: #6b5a45;
+      color: #fff;
+      font-family: inherit;
+      font-size: clamp(12px, 3.5vw, 15px);
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+      -webkit-tap-highlight-color: transparent;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 1.2s ease-out 0.8s, transform 1.2s ease-out 0.8s, background 0.3s ease;
+    }
+
+    .gift-toggle-btn.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .gift-toggle-btn:active {
+      transform: scale(0.97);
+    }
+
+    .gift-toggle-btn svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      fill: currentColor;
+      stroke: none;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .gift-toggle-btn:hover {
+        background: #8a775f;
+      }
+    }
+
+    /* Detail rekening (muncul setelah tombol diklik) */
+    .gift-details {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      max-width: 300px;
+      margin-top: 4px;
+    }
+
+    .gift-details.visible {
+      display: flex;
+    }
+
+    /* Card & divider: state awal animasi + transisi */
+    .gift-card {
+      width: 100%;
+      padding: 14px 12px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.55);
+      border: 1px solid rgba(107, 90, 69, 0.25);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+      text-align: center;
+
+      opacity: 0;
+      transform: translateX(-40px);
+      transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    }
+
+    .gift-details.visible .gift-card:nth-child(1) {
+      opacity: 1;
+      transform: translateX(0);
+      transition-delay: 0.1s;
+    }
+
+    .gift-details.visible .gift-card:nth-child(3) {
+      opacity: 1;
+      transform: translateX(0);
+      transition-delay: 0.4s;
+    }
+
+    .gift-details.visible .gift-card:nth-child(5) {
+      opacity: 1;
+      transform: translateX(0);
+      transition-delay: 0.7s;
+    }
+
+    .gift-divider {
+      width: 60%;
+      height: 1px;
+      background: rgba(107, 90, 69, 0.35);
+      margin: 2px auto;
+
+      opacity: 0;
+      transform: translateX(-40px);
+      transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    }
+
+    .gift-details.visible .gift-divider:nth-child(2) {
+      opacity: 1;
+      transform: translateX(0);
+      transition-delay: 0.25s;
+    }
+
+    .gift-details.visible .gift-divider:nth-child(4) {
+      opacity: 1;
+      transform: translateX(0);
+      transition-delay: 0.55s;
+    }
+
+    .gift-bank-name {
+      font-size: clamp(13px, 3.8vw, 16px);
+      color: #6b5a45;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      margin-bottom: 4px;
+    }
+
+    .gift-account-no {
+      font-size: clamp(12px, 3.5vw, 15px);
+      color: #7d6b54;
+      letter-spacing: 0.4px;
+      margin-bottom: 2px;
+    }
+
+    .gift-account-name {
+      font-size: clamp(10.5px, 3.2vw, 13px);
+      color: #7d6b54;
+      letter-spacing: 0.3px;
+    }
+
+    .copy-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 10px;
+      padding: 9px 20px;
+      border-radius: 50px;
+      background: #6b5a45;
+      color: #fff;
+      font-family: inherit;
+      font-size: clamp(11px, 3.2vw, 13px);
+      font-weight: 600;
+      letter-spacing: 0.6px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+      -webkit-tap-highlight-color: transparent;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    .copy-btn:active {
+      transform: scale(0.97);
+    }
+
+    .copy-btn svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      fill: currentColor;
+      stroke: none;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .copy-btn:hover {
+        background: #8a775f;
+      }
+    }
+
+    .gift-kado-icon {
+      width: 34px;
+      height: 34px;
+      fill: #6b5a45;
+      display: block;
+      margin: 0 auto 4px;
+    }
+
+    .gift-address {
+      font-size: clamp(10.5px, 3.2vw, 13px);
+      color: #7d6b54;
+      line-height: 1.6;
+      letter-spacing: 0.2px;
+    }
   </style>
 </head>
 
@@ -1078,6 +1324,83 @@
           </div>
         </div>
       </section>
+
+      <!-- HALAMAN 6: WEDDING GIFT -->
+      <section class="page page-6" id="page6">
+        <div class="page-6-content">
+          <h2 class="title-gift" id="titleGift">Wedding Gift</h2>
+
+          <p class="gift-desc" id="giftDesc">
+            Doa restu anda merupakan karunia yang sangat berarti bagi kami. Namun jika memberi adalah ungkapan terima
+            kasih, kami akan senang hati menerimanya yang tentu akan semakin melengkapi kebahagiaan kami.
+          </p>
+
+          <button class="gift-toggle-btn" id="giftToggleBtn">
+            <svg aria-hidden="true" class="e-font-icon-svg e-fas-gift" viewBox="0 0 512 512"
+              xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M32 448c0 17.7 14.3 32 32 32h160V320H32v128zm256 32h160c17.7 0 32-14.3 32-32V320H288v160zm192-320h-42.1c6.2-12.1 10.1-25.5 10.1-40 0-48.5-39.5-88-88-88-41.6 0-68.5 21.3-103 68.3-34.5-47-61.4-68.3-103-68.3-48.5 0-88 39.5-88 88 0 14.5 3.8 27.9 10.1 40H32c-17.7 0-32 14.3-32 32v80c0 8.8 7.2 16 16 16h480c8.8 0 16-7.2 16-16v-80c0-17.7-14.3-32-32-32zm-326.1 0c-22.1 0-40-17.9-40-40s17.9-40 40-40c19.9 0 34.6 3.3 86.1 80h-86.1zm206.1 0h-86.1c51.4-76.5 65.7-80 86.1-80 22.1 0 40 17.9 40 40s-17.9 40-40 40z">
+              </path>
+            </svg>
+            Lihat Rekening
+          </button>
+
+          <div class="gift-details" id="giftDetails">
+            <!-- Bank Mandiri -->
+            <div class="gift-card">
+              <div class="gift-bank-name">Bank Mandiri</div>
+              <div class="gift-account-no">No. Rekening 123123123</div>
+              <div class="gift-account-name">a.n Radhitya Kusuma Perkasa</div>
+              <button class="copy-btn" data-copy="123123123">
+                <svg aria-hidden="true" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg">
+                  <path
+                    d="M208 0c-17.7 0-32 14.3-32 32v16H80c-26.5 0-48 21.5-48 48v320c0 26.5 21.5 48 48 48h240c26.5 0 48-21.5 48-48V96c0-26.5-21.5-48-48-48h-96V32c0-17.7-14.3-32-32-32zm-56 112h144c8.8 0 16 7.2 16 16v320H136V128c0-8.8 7.2-16 16-16zm224 0c8.8 0 16 7.2 16 16v320h-48V128c0-8.8 7.2-16 16-16h16z" />
+                </svg>
+                Salin No. Rekening
+              </button>
+            </div>
+
+            <div class="gift-divider"></div>
+
+            <!-- Bank BRI -->
+            <div class="gift-card">
+              <div class="gift-bank-name">Bank BRI</div>
+              <div class="gift-account-no">No. Rekening 123123123</div>
+              <div class="gift-account-name">a.n Monika Rachma</div>
+              <button class="copy-btn" data-copy="123123123">
+                <svg aria-hidden="true" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg">
+                  <path
+                    d="M208 0c-17.7 0-32 14.3-32 32v16H80c-26.5 0-48 21.5-48 48v320c0 26.5 21.5 48 48 48h240c26.5 0 48-21.5 48-48V96c0-26.5-21.5-48-48-48h-96V32c0-17.7-14.3-32-32-32zm-56 112h144c8.8 0 16 7.2 16 16v320H136V128c0-8.8 7.2-16 16-16zm224 0c8.8 0 16 7.2 16 16v320h-48V128c0-8.8 7.2-16 16-16h16z" />
+                </svg>
+                Salin No. Rekening
+              </button>
+            </div>
+
+            <div class="gift-divider"></div>
+
+            <!-- Kirim Kado -->
+            <div class="gift-card">
+              <svg aria-hidden="true" class="gift-kado-icon" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M481.6 197.6c-9.4-9.4-22.1-14.6-35.6-14.6H64c-13.5 0-26.2 5.2-35.6 14.6S13.8 219.7 13.8 233.2c0 13.5 5.2 26.2 14.6 35.6S50.5 283.4 64 283.4h32v160c0 17.7 14.3 32 32 32h256c17.7 0 32-14.3 32-32v-160h32c13.5 0 26.2-5.2 35.6-14.6 9.4-9.4 14.6-22.1 14.6-35.6s-5.2-26.2-14.6-35.6zM384 448H128V283.4h256V448zM256 128c-17.7 0-32 14.3-32 32s14.3 32 32 32 32-14.3 32-32-14.3-32-32-32z" />
+              </svg>
+              <div class="gift-bank-name">Kirim Kado:</div>
+              <div class="gift-address">
+                Jl. Gemulak RT.1/RW.2, Gemulak, Sayung,<br>Kabupaten Demak
+              </div>
+              <button class="copy-btn" data-copy="Jl. Gemulak RT.1/RW.2, Gemulak, Sayung, Kabupaten Demak">
+                <svg aria-hidden="true" class="e-font-icon-svg e-fas-gift" viewBox="0 0 512 512"
+                  xmlns="http://www.w3.org/2000/svg">
+                  <path
+                    d="M32 448c0 17.7 14.3 32 32 32h160V320H32v128zm256 32h160c17.7 0 32-14.3 32-32V320H288v160zm192-320h-42.1c6.2-12.1 10.1-25.5 10.1-40 0-48.5-39.5-88-88-88-41.6 0-68.5 21.3-103 68.3-34.5-47-61.4-68.3-103-68.3-48.5 0-88 39.5-88 88 0 14.5 3.8 27.9 10.1 40H32c-17.7 0-32 14.3-32 32v80c0 8.8 7.2 16 16 16h480c8.8 0 16-7.2 16-16v-80c0-17.7-14.3-32-32-32zm-326.1 0c-22.1 0-40-17.9-40-40s17.9-40 40-40c19.9 0 34.6 3.3 86.1 80h-86.1zm206.1 0h-86.1c51.4-76.5 65.7-80 86.1-80 22.1 0 40 17.9 40 40s-17.9 40-40 40z">
+                  </path>
+                </svg>
+                Salin Alamat
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
 
     <!-- LAYER 4: BINGKAI BOLONG -->
@@ -1183,6 +1506,12 @@
     const cdMinutes = document.getElementById('cdMinutes');
     const cdSeconds = document.getElementById('cdSeconds');
 
+    // Halaman 6: Wedding Gift
+    const titleGift = document.getElementById('titleGift');
+    const giftDesc = document.getElementById('giftDesc');
+    const giftToggleBtn = document.getElementById('giftToggleBtn');
+    const giftDetails = document.getElementById('giftDetails');
+
     // Kecepatan video
     const PLAYBACK_RATE = 1.5;
 
@@ -1280,7 +1609,7 @@
     });
 
     // =========================================
-    // SCROLL NAVIGATION (5 HALAMAN)
+    // SCROLL NAVIGATION (6 HALAMAN)
     // =========================================
     function scrollToPage(index) {
       pagesScroller.scrollTo({
@@ -1386,7 +1715,73 @@
           }, 900);
         }
       }
+
+      if (currentPage >= 5) {
+        if (!titleGift.classList.contains('show')) {
+          titleGift.classList.add('show');
+
+          setTimeout(() => {
+            giftDesc.classList.add('show');
+          }, 500);
+
+          setTimeout(() => {
+            giftToggleBtn.classList.add('show');
+          }, 900);
+        }
+      }
     });
+
+    // =========================================
+    // WEDDING GIFT TOGGLE
+    // =========================================
+    giftToggleBtn.addEventListener('click', () => {
+      giftDesc.classList.add('hidden');
+      giftToggleBtn.style.display = 'none';
+
+      // Tampilkan dulu sebagai flex, lalu double rAF agar browser sempat reflow
+      giftDetails.style.display = 'flex';
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          giftDetails.classList.add('visible');
+        });
+      });
+    });
+
+    // Salin ke clipboard
+    document.querySelectorAll('.copy-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const text = btn.getAttribute('data-copy');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => {
+            const original = btn.innerHTML;
+            btn.textContent = 'Tersalin!';
+            setTimeout(() => {
+              btn.innerHTML = original;
+            }, 1500);
+          }).catch(() => fallbackCopy(text, btn));
+        } else {
+          fallbackCopy(text, btn);
+        }
+      });
+    });
+
+    function fallbackCopy(text, btn) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        const original = btn.innerHTML;
+        btn.textContent = 'Tersalin!';
+        setTimeout(() => {
+          btn.innerHTML = original;
+        }, 1500);
+      } catch (e) { }
+      document.body.removeChild(ta);
+    }
 
     // =========================================
     // COUNTDOWN TIMER
